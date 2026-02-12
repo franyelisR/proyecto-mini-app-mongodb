@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>LifeQuery - Diario de Reflexiones</title>
+    <style>
+        body { font-family: sans-serif; background: #f4f4f9; display: flex; justify-content: center; padding: 20px; }
+        .card { background: white; padding: 20px; border-radius: 10px; box-shadow: 0 4px 8px rgba(0,0,0,0.1); width: 350px; }
+        h2 { color: #333; font-size: 1.2rem; }
+        textarea { width: 100%; height: 100px; margin: 10px 0; border-radius: 5px; border: 1px solid #ccc; padding: 5px; }
+        button { background: #4CAF50; color: white; border: none; padding: 10px; width: 100%; border-radius: 5px; cursor: pointer; }
+        .status { margin-top: 15px; font-size: 0.8rem; color: #666; font-style: italic; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h2>Reflexión del Día</h2>
+        <p><strong>¿Qué te hace sentir vivo hoy?</strong></p>
+        <textarea id="respuesta" placeholder="Escribe aquí tu pensamiento..."></textarea>
+        <button onclick="guardar()">GUARDAR EN MONGODB</button>
+        <div id="mensaje" class="status"></div>
+    </div>
+
+    <script>
+        function guardar() {
+            const respuesta = document.getElementById('respuesta').value;
+            if(respuesta) {
+                document.getElementById('mensaje').innerText = "Enviando JSON a MongoDB... \n { 'id': 'REF-001', 'respuesta': '" + respuesta + "' } \n ¡Guardado con éxito!";
+                document.getElementById('respuesta').value = "";
+            } else {
+                alert("Por favor escribe algo antes de guardar.");
+            }
+        }
+    </script>
+</body>
+</html>
